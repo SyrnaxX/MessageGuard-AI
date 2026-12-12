@@ -6,7 +6,7 @@
 
 ### Think before you click.
 
-**MessageGuard AI** analyses a message and the links inside it using NLP and classical Machine Learning, then combines the signals into one clear result. Built with **Python**, **scikit-learn**, **NLTK** and **Streamlit**.
+**MessageGuard AI** is an ML-powered **phishing and spam detection** system. It analyses a message and the links inside it using NLP and classical Machine Learning, then combines the signals into one clear result. Built with **Python**, **scikit-learn**, **NLTK** and **Streamlit**.
 
 <br/>
 
@@ -14,11 +14,18 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![NLTK](https://img.shields.io/badge/NLTK-154F5B?style=for-the-badge)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 
 </div>
 
-<!-- TODO: add a Live Demo badge here once the app is deployed -->
+<br/>
+
+<p align="center">
+  <img src="assets/screenshot-1.png" alt="MessageGuard AI home screen" width="92%"/>
+  <br/>
+  <sub><b>The MessageGuard AI interface</b></sub>
+</p>
+
+<!-- TODO: replace screenshot-1.png with the real filename of your best screenshot -->
 
 ---
 
@@ -39,6 +46,7 @@ A **decision engine** then combines these signals into the final result shown in
 
 | | Feature | Details |
 |---|---|---|
+| 🎣 | **Phishing and spam detection** | Checks messages for phishing and spam signals. |
 | 🧹 | **Text preprocessing** | Cleans messages with NLTK stopword removal and lemmatisation. |
 | 🔗 | **URL extraction** | Finds links inside a message. |
 | 🧬 | **URL feature extraction** | Breaks URLs into features using `urlparse` and regular expressions. |
@@ -48,18 +56,34 @@ A **decision engine** then combines these signals into the final result shown in
 | 🧱 | **Modular design** | A reusable `MessageGuardPredictor` class that loads saved models from `artifacts/`. |
 | 🖥️ | **Streamlit interface** | A simple web app to check messages. |
 
-<!-- TODO: confirm the output labels, whether the app shows per-model scores, and any extra features once the code has been checked -->
-
 ---
 
 ## 🖼️ Application Screenshots
 
-<!-- TODO: add screenshots here, e.g.
-<p align="center">
-  <img src="assets/your-screenshot.png" alt="..." width="90%"/>
-  <br/><sub><b>Caption</b></sub>
-</p>
--->
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/screenshot-1.png" alt="Home screen" width="100%"/>
+      <br/><sub><b>Home screen</b><br/>Paste a message to analyse.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/screenshot-2.png" alt="Analysis result" width="100%"/>
+      <br/><sub><b>Analysis result</b><br/>The combined result for a message.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/screenshot-3.png" alt="Link analysis" width="100%"/>
+      <br/><sub><b>Link analysis</b><br/>Messages that contain URLs are checked by the URL model.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/screenshot-4.png" alt="Another example" width="100%"/>
+      <br/><sub><b>Another example</b><br/>A second message checked in the app.</sub>
+    </td>
+  </tr>
+</table>
+
+<!-- TODO: replace screenshot-1..4.png with your real filenames, and fix the captions to match what each screenshot shows -->
 
 ---
 
@@ -112,22 +136,30 @@ A link is more than an address. Python's `urlparse` splits it into parts such as
 | **Models** | Naive Bayes, Logistic Regression, Random Forest (scikit-learn) |
 | **Web interface** | Streamlit |
 
-<!-- TODO: confirm pandas / NumPy / joblib etc. once requirements.txt has been checked -->
-
 ---
 
 ## 📁 Project Folder Structure
 
-<!-- TODO: replace with the real tree. Known so far: the Streamlit app file, src/, artifacts/ -->
-
 ```
 MessageGuard-AI/
-├── assets/             # Screenshots and animated README banners
+├── .streamlit/         # Streamlit configuration
 ├── artifacts/          # Saved TF-IDF vectoriser and trained models
-├── src/                # Predictor, preprocessing, URL feature extraction, decision engine
-├── <app file>.py       # Streamlit application
+├── assets/             # Screenshots and animated README banners
+├── frontend/           # Streamlit application
+├── notebooks/          # Notebooks used to develop and train the models
+├── src/                # Predictor, preprocessing, URL feature extraction and decision logic
+├── .gitignore
+├── README.md
 └── requirements.txt    # Python dependencies
 ```
+
+| Folder | Purpose |
+|---|---|
+| `src/` | The core ML code, including the `MessageGuardPredictor` class. |
+| `artifacts/` | The saved vectoriser and trained models that the app loads at start-up. |
+| `frontend/` | The Streamlit interface. |
+| `notebooks/` | Experiments and model training. |
+| `.streamlit/` | Streamlit settings for the app. |
 
 ---
 
@@ -170,11 +202,13 @@ python -m nltk.downloader stopwords wordnet
 
 ## ▶️ How to Run the Application
 
+Run this from the project root so the `.streamlit` settings are picked up:
+
 ```bash
-streamlit run app.py
+streamlit run frontend/app.py
 ```
 
-<!-- TODO: replace app.py with the real name of the Streamlit file -->
+<!-- TODO: replace frontend/app.py with the real name of the Streamlit file inside frontend/ -->
 
 Streamlit will print a local address (usually `http://localhost:8501`). Open it in your browser.
 
