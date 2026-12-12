@@ -1,0 +1,1 @@
+# Message Guard AI - Frontend Application
