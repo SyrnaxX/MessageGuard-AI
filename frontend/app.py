@@ -25,10 +25,6 @@ if PROJECT_ROOT not in sys.path:
 
 from src.predictor import MessageGuardPredictor
 
-
-# Initialize predictor
-predictor = get_predictor()
-
 # ==========================================================
 # 2. STREAMLIT PAGE CONFIGURATION
 # ==========================================================
