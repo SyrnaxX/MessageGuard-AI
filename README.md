@@ -77,7 +77,7 @@ A **decision engine** then combines these signals into the final result shown in
       <br/><sub><b>Link analysis</b><br/>Messages that contain URLs are checked by the URL model.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/screenshot-4.png" alt="Another example" width="100%"/>
+      <img src="assets/low_risk.png" alt="Another example" width="100%"/>
       <br/><sub><b>Another example</b><br/>A second message checked in the app.</sub>
     </td>
   </tr>
