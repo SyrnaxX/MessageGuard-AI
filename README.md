@@ -20,7 +20,7 @@
 <br/>
 
 <p align="center">
-  <img src="assets/screenshot-1.png" alt="MessageGuard AI home screen" width="92%"/>
+  <img src="assets/home_screen.png" alt="MessageGuard AI home screen" width="92%"/>
   <br/>
   <sub><b>The MessageGuard AI interface</b></sub>
 </p>
@@ -63,17 +63,17 @@ A **decision engine** then combines these signals into the final result shown in
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/screenshot-1.png" alt="Home screen" width="100%"/>
+      <img src="assets/home_screen.png" alt="Home screen" width="100%"/>
       <br/><sub><b>Home screen</b><br/>Paste a message to analyse.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/screenshot-2.png" alt="Analysis result" width="100%"/>
+      <img src="assets/output.png" alt="Analysis result" width="100%"/>
       <br/><sub><b>Analysis result</b><br/>The combined result for a message.</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/screenshot-3.png" alt="Link analysis" width="100%"/>
+      <img src="assets/features.png" alt="Link analysis" width="100%"/>
       <br/><sub><b>Link analysis</b><br/>Messages that contain URLs are checked by the URL model.</sub>
     </td>
     <td align="center" width="50%">
