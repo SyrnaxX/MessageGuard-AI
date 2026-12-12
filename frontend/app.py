@@ -1,17 +1,11 @@
 
-import streamlit as st
-import sys
 import os
-import time
-import json
+import sys
+import streamlit as st
 
-# ==========================================================
-# 1. PROJECT CONFIGURATION
-# ==========================================================
-
+# Find project directories
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Automatically find the project root.
 if (
     os.path.isdir(os.path.join(CURRENT_DIR, "src"))
     and os.path.isdir(os.path.join(CURRENT_DIR, "artifacts"))
@@ -25,6 +19,19 @@ if PROJECT_ROOT not in sys.path:
 
 from src.predictor import MessageGuardPredictor
 
+
+# Load and cache ML models
+@st.cache_resource
+def get_predictor():
+    artifacts_path = os.path.join(PROJECT_ROOT, "artifacts")
+
+    return MessageGuardPredictor(
+        artifacts_dir=artifacts_path
+    )
+
+
+# Initialize predictor
+predictor = get_predictor()
 
 # ==========================================================
 # 2. STREAMLIT PAGE CONFIGURATION
